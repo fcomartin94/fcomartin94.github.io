@@ -662,9 +662,35 @@ main:focus { outline: none; }
   flex-shrink: 0;
 }
 .process-label { font-size: 14px; color: var(--text); font-family: var(--mono); letter-spacing: 0.02em; }
+.experience-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
 @media (max-width: 768px) {
   .services-grid { grid-template-columns: 1fr 1fr; }
+  .experience-grid { grid-template-columns: 1fr; }
   .process-strip { flex-direction: column; }
+}
+/* ── Aligned project cards in two-column rows ── */
+.projects-grid .project-screenshot img { height: 200px; }
+.project-screenshot img.is-diagram { object-fit: contain; object-position: center; background: #0a0e1a; }
+@media (min-width: 769px) {
+  .section-ecommerce .projects-grid .project-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+  .projects-grid .project-card-inner,
+  .projects-grid .project-info { display: contents; }
+  .projects-grid .project-meta { padding: 36px 32px 0; }
+  .projects-grid .project-features { padding: 24px 32px 0; }
+  .projects-grid .project-actions { padding: 24px 32px 36px; align-self: end; }
+}
+/* ── Tech stack on small screens (must follow the desktop .tech-grid rules) ── */
+@media (max-width: 900px) {
+  .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-category-tools { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+  .tech-grid { grid-template-columns: minmax(0, 1fr); }
+  .tech-category-tools { grid-column: auto; }
+  .shell { width: 100%; box-sizing: border-box; min-width: 0; }
+  .hero-card > * { min-width: 0; }
+  .hero-card { grid-template-columns: minmax(0, 1fr); }
+  .hero-social { flex-wrap: wrap; }
 }
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -679,6 +705,7 @@ main:focus { outline: none; }
     <a href="#top" class="nav-logo">FM.dev</a>
     <div class="nav-links">
       <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
       <a href="#services" class="nav-link">Services</a>
       <a href="#client-work" class="nav-link">Client Work</a>
       <a href="#ecommerce" class="nav-link">Ecommerce</a>
@@ -819,6 +846,39 @@ main:focus { outline: none; }
       </div>
     </section>
 
+    <section id="experience" class="section-services">
+      <hr class="section-divider">
+      <p class="section-label reveal">Where I've worked</p>
+      <h2 class="section-title reveal" style="transition-delay:0.1s;">Experience</h2>
+      <div class="services-grid experience-grid reveal" style="transition-delay:0.3s;">
+        <div class="service-card">
+          <h3 class="service-title">Junior Web Developer</h3>
+          <p class="section-label" style="font-size:12.5px;margin:0;">Duyal On Line · Sep 2026 – Present</p>
+          <div class="project-features">
+            <div class="feature-row">Professional placement at a digital marketing and ecommerce agency</div>
+            <div class="feature-row">Maintain several PrestaShop and WordPress stores: FTP deployments, SQL queries, module fixes</div>
+            <div class="feature-row">Built a custom PrestaShop module from scratch for a client's store</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <h3 class="service-title">Technical SEO Consultant</h3>
+          <p class="section-label" style="font-size:12.5px;margin:0;">Freelance · Jul 2026 – Present</p>
+          <div class="project-features">
+            <div class="feature-row">SEO audits and fixes on live WordPress sites</div>
+            <div class="feature-row">Ongoing follow-up for a psychology practice in Granada</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <h3 class="service-title">Data Technician</h3>
+          <p class="section-label" style="font-size:12.5px;margin:0;">Hospital Universitario Reina Sofía (FIBICO – IMIBIC) · 2019 – 2024</p>
+          <div class="project-features">
+            <div class="feature-row">Managed clinical and research databases</div>
+            <div class="feature-row">Resolved data incidents with multidisciplinary teams</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="services" class="section-services">
       <hr class="section-divider">
       <p class="section-label reveal">What I do</p>
@@ -856,9 +916,46 @@ main:focus { outline: none; }
 
     <section id="client-work" class="section-ecommerce">
       <hr class="section-divider">
-      <p class="section-label reveal">Real client project</p>
+      <p class="section-label reveal">Real client projects</p>
       <h2 class="section-title reveal" style="transition-delay:0.1s;">Client Work</h2>
-      <p class="section-sub reveal" style="transition-delay:0.2s;">Technical SEO work delivered for a real client's live site.</p>
+      <p class="section-sub reveal" style="transition-delay:0.2s;">Technical SEO work delivered for real clients' live sites.</p>
+      <!-- DANIEL CATALAN PSICOLOGO SEO -->
+      <div class="project-card reveal" style="transition-delay:0.3s;">
+        <div class="project-card-inner">
+          <div class="project-preview">
+            <div class="project-screenshot">
+              <img class="is-diagram" src="daniel-catalan-seo.webp" width="900" height="560" loading="lazy" decoding="async" alt="SEO workflow diagram for danielcatalanpsicologo.es">
+            </div>
+            <div class="preview-stack">
+              <span class="stack-tag">WordPress</span>
+              <span class="stack-tag">Elementor</span>
+              <span class="stack-tag">Yoast SEO</span>
+              <span class="stack-tag">Google Search Console</span>
+              <span class="stack-tag">Schema.org / JSON-LD</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="project-type">Ongoing SEO · WordPress</span>
+              <h3 class="project-name">danielcatalanpsicologo.es</h3>
+              <p class="project-desc">SEO for Daniel Catalán, a psychologist in Granada, on his live WordPress site. Started in November 2026 with an on-page and technical audit, and continues as an ongoing follow-up.</p>
+            </div>
+            <div class="project-features">
+              <div class="feature-row">10 service pages expanded with therapy approach, process and FAQ sections, approved by the client and published</div>
+              <div class="feature-row">SEO titles and meta descriptions optimised with Yoast</div>
+              <div class="feature-row">Google Search Console set up, sitemap submitted and indexing requested</div>
+              <div class="feature-row">Broken URLs fixed with 301 redirects and local business structured data added</div>
+              <div class="feature-row">PageSpeed Insights on the anxiety page: SEO 100, desktop performance 94</div>
+            </div>
+            <div class="project-actions">
+              <a href="https://danielcatalanpsicologo.es" target="_blank" rel="noopener" class="btn-demo">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Visit site
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- MARTINHERSOG.COM SEO AUDIT -->
       <div class="project-card reveal" style="transition-delay:0.3s;">
         <div class="project-card-inner">
@@ -1109,6 +1206,42 @@ main:focus { outline: none; }
             </div>
           </div>
         </div>
+        <!-- PS WISHLIST - PRESTASHOP MODULE -->
+        <div class="project-card reveal" style="transition-delay:0.55s;">
+          <div class="project-card-inner">
+            <div class="project-preview">
+              <div class="project-screenshot">
+              <img class="is-diagram" src="ps-wishlist.webp" width="900" height="560" loading="lazy" decoding="async" alt="PS Wishlist architecture diagram">
+            </div>
+            <div class="preview-stack">
+                <span class="stack-tag">PrestaShop 8/9</span>
+                <span class="stack-tag">PHP</span>
+                <span class="stack-tag">Smarty</span>
+                <span class="stack-tag">JavaScript</span>
+                <span class="stack-tag">MySQL</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Custom module · PrestaShop</span>
+                <h3 class="project-name">PS Wishlist</h3>
+                <p class="project-desc">A wishlist module for PrestaShop 8 and 9 that lets customers save products to buy later, with a back office ranking of the most saved products.</p>
+              </div>
+              <div class="project-features">
+                <div class="feature-row">"Add to wishlist" button on the product page via AJAX, without reloading</div>
+                <div class="feature-row">Dedicated wishlist page linked from the customer account</div>
+                <div class="feature-row">POST-only changes validated with PrestaShop's token; customers only touch their own items</div>
+                <div class="feature-row">Clean install and uninstall, with its own database table</div>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/fcomartin94/PrestaShop-module-wishlist" target="_blank" rel="noopener" class="btn-demo-ghost">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1123,7 +1256,7 @@ main:focus { outline: none; }
           <div class="project-card-inner">
             <div class="project-preview">
               <div class="project-screenshot">
-                <img src="stock-sync-hub-laravel.webp" width="900" height="560" loading="lazy" decoding="async" alt="Stock Sync Hub architecture diagram">
+                <img class="is-diagram" src="stock-sync-hub-laravel.webp" width="900" height="560" loading="lazy" decoding="async" alt="Stock Sync Hub architecture diagram">
               </div>
               <div class="preview-stack">
                 <span class="stack-tag">Laravel</span>
@@ -1163,7 +1296,7 @@ main:focus { outline: none; }
           <div class="project-card-inner">
             <div class="project-preview">
               <div class="project-screenshot">
-                <img src="catalog-hub-symfony.webp" width="900" height="560" loading="lazy" decoding="async" alt="Catalog Hub API architecture diagram">
+                <img class="is-diagram" src="catalog-hub-symfony.webp" width="900" height="560" loading="lazy" decoding="async" alt="Catalog Hub API architecture diagram">
               </div>
               <div class="preview-stack">
                 <span class="stack-tag">Symfony</span>
